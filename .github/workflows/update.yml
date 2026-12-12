@@ -1,0 +1,22 @@
+name: Daily Update
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update file
+        run: |
+          date > last_update.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add last_update.txt
+          git commit -m "Update log" || exit 0
+          git push
